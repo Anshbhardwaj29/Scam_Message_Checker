@@ -155,3 +155,8 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Project secrets (belt and braces; .env is already ignored above)
+server/.env
+*.pem
+*.key

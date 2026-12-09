@@ -1,0 +1,17 @@
+# Render Blueprint: one web service that serves both the API and the built React app.
+# Secrets are NOT stored here. GEMINI_API_KEY is entered in the Render dashboard (sync: false).
+services:
+  - type: web
+    name: scam-shield
+    runtime: node
+    plan: free
+    buildCommand: npm run build:prod
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false

@@ -1,0 +1,139 @@
+/* =========================================================
+   Shieldy (mascot)
+   ========================================================= */
+.mascot { display: block; overflow: visible; flex-shrink: 0; }
+.mascot * { transform-box: fill-box; }
+.m-float { animation: m-bob 3.2s ease-in-out infinite; transform-origin: center; }
+@keyframes m-bob { 50% { transform: translateY(-9px); } }
+.m-shadow { transform-origin: center; animation: m-shadow 3.2s ease-in-out infinite; }
+@keyframes m-shadow { 50% { transform: scaleX(0.82); opacity: 0.6; } }
+.m-glow { transform-origin: center; animation: m-glow 3.2s ease-in-out infinite; }
+@keyframes m-glow { 50% { transform: scale(1.08); opacity: 0.7; } }
+
+.m-eye { transform-origin: center; animation: m-blink 4.5s infinite; }
+@keyframes m-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+.m-pupil { animation: m-look 6s ease-in-out infinite; }
+@keyframes m-look { 0%, 20% { transform: translate(0, 0); } 30%, 45% { transform: translate(-4px, 1px); } 55%, 70% { transform: translate(4px, -1px); } 80%, 100% { transform: translate(0, 0); } }
+
+.m-arm-l { transform-origin: 100% 0%; animation: m-arm-l 3.2s ease-in-out infinite; }
+.m-arm-r { transform-origin: 0% 0%; animation: m-arm-r 3.2s ease-in-out infinite; }
+@keyframes m-arm-l { 50% { transform: rotate(6deg); } }
+@keyframes m-arm-r { 50% { transform: rotate(-6deg); } }
+
+/* waving */
+.mascot.wave .m-arm-r { animation: m-wave 1.6s ease-in-out infinite; }
+@keyframes m-wave { 0%, 100% { transform: rotate(-100deg); } 50% { transform: rotate(-130deg); } }
+
+/* moods */
+.mood-cheer .m-float { animation: m-jump 0.9s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+@keyframes m-jump { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.06, 0.94); } 50% { transform: translateY(-22px) scale(0.97, 1.03); } }
+.mood-cheer .m-arm-l { animation: m-cheer-l 0.9s ease-in-out infinite; }
+.mood-cheer .m-arm-r { animation: m-cheer-r 0.9s ease-in-out infinite; }
+@keyframes m-cheer-l { 0%, 100% { transform: rotate(110deg); } 50% { transform: rotate(130deg); } }
+@keyframes m-cheer-r { 0%, 100% { transform: rotate(-110deg); } 50% { transform: rotate(-130deg); } }
+.m-sparkle path { transform-origin: center; animation: m-twinkle 1.2s ease-in-out infinite; }
+.m-sparkle path:nth-child(2) { animation-delay: 0.3s; } .m-sparkle path:nth-child(3) { animation-delay: 0.6s; }
+@keyframes m-twinkle { 0%, 100% { transform: scale(0.4) rotate(0); opacity: 0.3; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+
+.mood-alert .m-float { animation: m-alert 0.5s ease-in-out infinite; }
+@keyframes m-alert { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px) rotate(-1.5deg); } 75% { transform: translateX(3px) rotate(1.5deg); } }
+.mood-alert .m-arm-l { animation: none; transform: rotate(60deg); }
+.mood-alert .m-arm-r { animation: m-stop 0.8s ease-in-out infinite; }
+@keyframes m-stop { 0%, 100% { transform: rotate(-120deg); } 50% { transform: rotate(-105deg); } }
+.mood-alert .m-pupil { animation: none; }
+.m-bubble { transform-origin: center bottom; animation: m-pop 1s ease-in-out infinite; }
+@keyframes m-pop { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.15) rotate(8deg); } }
+
+.mood-thinking .m-pupil { animation: m-think 3s ease-in-out infinite; }
+@keyframes m-think { 0%, 100% { transform: translate(3px, -3px); } 50% { transform: translate(-3px, -3px); } }
+.mood-thinking .m-arm-r { animation: m-scan 2s ease-in-out infinite; }
+@keyframes m-scan { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(-45deg); } }
+.m-dots circle { animation: m-dot 1.4s ease-in-out infinite; }
+.m-dots circle:nth-child(2) { animation-delay: 0.2s; } .m-dots circle:nth-child(3) { animation-delay: 0.4s; }
+@keyframes m-dot { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+.mood-sad .m-float { animation: m-sad 3.6s ease-in-out infinite; }
+@keyframes m-sad { 50% { transform: translateY(4px) rotate(-2deg); } }
+.mood-sad .m-arm-l, .mood-sad .m-arm-r { animation: none; }
+.mood-sad .m-pupil { animation: none; transform: translateY(4px); }
+
+/* =========================================================
+   Scammer
+   ========================================================= */
+.scammer { display: block; overflow: visible; flex-shrink: 0; }
+.scammer * { transform-box: fill-box; }
+.s-sway { transform-origin: 50% 100%; animation: s-sway 3s ease-in-out infinite; }
+@keyframes s-sway { 50% { transform: rotate(-2.5deg) translateX(-3px); } }
+.s-eyes { animation: s-shifty 2.6s ease-in-out infinite; }
+@keyframes s-shifty { 0%, 30% { transform: translateX(0); } 40%, 60% { transform: translateX(-6px); } 70%, 100% { transform: translateX(5px); } }
+.s-phone { transform-origin: 50% 100%; animation: s-ring 0.9s ease-in-out infinite; }
+@keyframes s-ring { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-8deg); } 20%, 40% { transform: rotate(8deg); } }
+.s-ring { animation: s-waves 0.9s ease-out infinite; }
+@keyframes s-waves { from { opacity: 1; } to { opacity: 0; } }
+.s-glint { animation: s-glint 3s ease-in-out infinite; }
+@keyframes s-glint { 0%, 80%, 100% { opacity: 0; } 90% { opacity: 1; } }
+.scammer.busted .s-sway { animation: s-caught 2.4s ease-in-out infinite; }
+@keyframes s-caught { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-4deg); } 20% { transform: rotate(4deg); } 30% { transform: rotate(0); } }
+.s-stamp { transform-origin: center; animation: s-stamp 2.4s cubic-bezier(0.2, 1.4, 0.4, 1) infinite; }
+@keyframes s-stamp { 0% { transform: scale(2.4) rotate(-14deg); opacity: 0; } 12% { transform: scale(1) rotate(-14deg); opacity: 1; } 85% { transform: scale(1) rotate(-14deg); opacity: 1; } 100% { transform: scale(1) rotate(-14deg); opacity: 0; } }
+
+/* =========================================================
+   Hero scene
+   ========================================================= */
+.scene { position: relative; height: 420px; animation: pop-in 0.9s var(--ease) 0.2s both; }
+.scene-villain { position: absolute; left: 0; bottom: 20px; }
+.scene-hero { position: absolute; right: 0; bottom: 20px; display: grid; place-items: center; }
+.forcefield { position: absolute; width: 270px; height: 270px; border-radius: 50%; border: 2px solid rgb(165 180 252 / 0.55); background: radial-gradient(circle, rgb(129 140 248 / 0.12), transparent 65%); box-shadow: inset 0 0 40px rgb(165 180 252 / 0.25), 0 0 40px rgb(139 92 246 / 0.25); animation: ff 2.8s ease-in-out infinite; top: 50%; left: 50%; translate: -50% -55%; }
+.forcefield.f2 { width: 320px; height: 320px; border-style: dashed; border-color: rgb(240 171 252 / 0.3); background: none; box-shadow: none; animation: ff-spin 18s linear infinite; }
+@keyframes ff { 50% { transform: scale(1.05); border-color: rgb(240 171 252 / 0.7); } }
+@keyframes ff-spin { to { transform: rotate(360deg); } }
+
+.fly { position: absolute; left: 22%; top: 42%; opacity: 0; animation: fly 6.4s var(--ease) infinite; translate: 0 var(--y); z-index: 2; }
+.fly-msg, .fly-blk { display: block; white-space: nowrap; padding: 9px 13px; border-radius: 4px 14px 14px 14px; font-size: 0.82rem; font-weight: 700; box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); }
+.fly-msg { background: #fff; color: #9f1239; border: 2px solid #fda4af; animation: fly-msg 6.4s linear infinite; }
+.fly-blk { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(135deg, #10b981, #059669); color: #fff; border-radius: 999px; opacity: 0; animation: fly-blk 6.4s linear infinite; }
+@keyframes fly {
+  0% { opacity: 0; transform: translate(0, 10px) scale(0.5) rotate(-6deg); }
+  8% { opacity: 1; transform: translate(10px, 0) scale(1) rotate(-3deg); }
+  40% { transform: translate(150px, -14px) scale(1) rotate(2deg); }
+  46% { transform: translate(165px, -14px) scale(1.12) rotate(0); }
+  52% { transform: translate(150px, -14px) scale(1) rotate(0); }
+  70% { opacity: 1; transform: translate(150px, -40px) scale(0.95); }
+  80%, 100% { opacity: 0; transform: translate(150px, -70px) scale(0.8); }
+}
+@keyframes fly-msg { 0%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
+@keyframes fly-blk { 0%, 44% { opacity: 0; } 47%, 78% { opacity: 1; } 85%, 100% { opacity: 0; } }
+
+/* =========================================================
+   Scroll reveal + confetti
+   ========================================================= */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.confetti span { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: confetti linear forwards; }
+@keyframes confetti { to { transform: translateY(110vh) rotate(var(--r)); opacity: 0.2; } }
+
+@media (max-width: 900px) {
+  .scene { height: 300px; max-width: 460px; width: 100%; margin: 0 auto; }
+  .scene .scammer { width: 120px; height: auto; }
+  .scene .mascot { width: 140px; height: auto; }
+  .scene-hero { right: 48px; }
+  .forcefield { width: 200px; height: 200px; }
+  .forcefield.f2 { width: 236px; height: 236px; }
+  .fly { left: 18%; }
+  .fly-msg { font-size: 0.72rem; }
+  @keyframes fly {
+    0% { opacity: 0; transform: translate(0, 10px) scale(0.5); }
+    8% { opacity: 1; transform: translate(6px, 0) scale(1); }
+    40% { transform: translate(90px, -14px) scale(1); }
+    46% { transform: translate(98px, -14px) scale(1.1); }
+    52% { transform: translate(90px, -14px) scale(1); }
+    70% { opacity: 1; transform: translate(90px, -40px) scale(0.95); }
+    80%, 100% { opacity: 0; transform: translate(90px, -70px) scale(0.8); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .fly { display: none; }
+}
