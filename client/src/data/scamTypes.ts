@@ -1,0 +1,133 @@
+export type ScamType = {
+  id: string
+  name: string
+  emoji: string
+  oneLine: string
+  how: string
+  example: string
+  redFlags: string[]
+  doThis: string[]
+}
+
+export const SCAM_TYPES: ScamType[] = [
+  {
+    id: 'digital-arrest',
+    name: 'Digital Arrest',
+    emoji: '🚔',
+    oneLine: 'Fake CBI/police on video call says you are "arrested" and must pay.',
+    how: 'Caller claims a parcel in your name had drugs, or your Aadhaar was used for money laundering. They move you to a video call with fake uniforms and offices, keep you on call for hours, and make you transfer money for "verification".',
+    example: 'This is CBI. 17 bank accounts have been opened using your Aadhaar. You are under digital arrest. Do not disconnect this call.',
+    redFlags: ['Police/CBI/ED/Customs calling on WhatsApp or Skype', 'Told not to tell family', 'Asked to stay on video call', 'Money for "verification" or "safe RBI account"'],
+    doThis: ['Cut the call. Indian law has no "digital arrest".', 'Tell a family member right away', 'Report on 1930 / cybercrime.gov.in'],
+  },
+  {
+    id: 'kyc',
+    name: 'Fake KYC/Bank',
+    emoji: '🏦',
+    oneLine: '"Your account will be blocked, update KYC now" with a link.',
+    how: 'SMS or WhatsApp with a link to a fake bank page. You enter login details and OTP, and the account gets emptied.',
+    example: 'Dear SBI user, your YONO account will be blocked today. Update PAN: http://sbi-kyc-update.xyz',
+    redFlags: ['Link is not the bank\'s official domain', 'Threat of blocking today', 'Asks for OTP / password'],
+    doThis: ['Never open the link', 'Update KYC only in branch or official app', 'Report the number on Sanchar Saathi Chakshu'],
+  },
+  {
+    id: 'upi',
+    name: 'UPI/Refund',
+    emoji: '💸',
+    oneLine: '"I sent money by mistake" or "enter PIN to receive refund".',
+    how: 'Scammer sends a "collect request" and says it is a refund. Entering your UPI PIN SENDS money; it never receives it.',
+    example: 'Sir, I sent you ₹5,000 by mistake. Please return it. I have sent a request; enter your PIN to accept.',
+    redFlags: ['PIN asked to "receive" money', 'Fake payment screenshot', 'Pressure to return money fast'],
+    doThis: ['UPI PIN is only for paying, never for receiving', 'Check your bank balance, not the screenshot', 'Decline unknown collect requests'],
+  },
+  {
+    id: 'lottery',
+    name: 'Lottery/Prize',
+    emoji: '🎁',
+    oneLine: 'You "won" KBC / lucky draw; pay a fee to claim.',
+    how: 'Promises a big prize, then asks for tax, GST or processing fees again and again.',
+    example: 'Congratulations! You won ₹25 lakh in KBC Lucky Draw. Pay ₹5,000 processing fee to claim.',
+    redFlags: ['You never entered a contest', 'Fee before prize', 'WhatsApp number instead of an official channel'],
+    doThis: ['Real prizes never ask for a fee', 'Do not share bank details', 'Block and report'],
+  },
+  {
+    id: 'job',
+    name: 'Job/Task',
+    emoji: '💼',
+    oneLine: 'Like YouTube videos / rate hotels and earn daily, then pay to "upgrade".',
+    how: 'Small payouts first to build trust, then you are asked to invest in "prepaid tasks" that you can never withdraw.',
+    example: 'Part-time job! Earn ₹3,000 a day just by liking videos. Join us on Telegram.',
+    redFlags: ['Easy money for simple tasks', 'Moves you to Telegram', 'Asks you to deposit to unlock earnings'],
+    doThis: ['Real jobs never ask you to pay', 'Stop when asked for a deposit', 'Report on cybercrime.gov.in'],
+  },
+  {
+    id: 'bill',
+    name: 'Bill/Electricity',
+    emoji: '💡',
+    oneLine: '"Power will be cut tonight, call this officer."',
+    how: 'The "officer" asks you to install a screen-sharing app or pay a small amount through a link, then steals your bank details.',
+    example: 'Dear consumer, your electricity will be disconnected tonight at 9:30 PM. Call 98XXXXXX01 immediately.',
+    redFlags: ['Personal mobile number for a utility', 'Tonight deadline', 'Asks to install AnyDesk/app'],
+    doThis: ['Pay only through official board app or website', 'Never install screen-share apps on request'],
+  },
+  {
+    id: 'parcel',
+    name: 'Parcel/Courier',
+    emoji: '📦',
+    oneLine: '"Your parcel is held, pay re-delivery fee" or "parcel has drugs".',
+    how: 'Fake tracking links steal card details. The "drugs in parcel" version often turns into a digital arrest.',
+    example: 'India Post: your package could not be delivered due to incomplete address. Update: http://indiapost-redeliver.top',
+    redFlags: ['You were not expecting a parcel', 'Small fee via link', 'Courier transfers you to "police"'],
+    doThis: ['Track only on the courier\'s official app', 'FedEx/DHL never transfer calls to police'],
+  },
+  {
+    id: 'loan',
+    name: 'Loan App',
+    emoji: '📱',
+    oneLine: 'Instant loan without documents, then harassment and morphed photos.',
+    how: 'The app takes contacts and gallery permission, gives a tiny loan, demands huge repayment and threatens to send edited photos to your contacts.',
+    example: 'Your ₹10,000 loan is approved with no documents. Download the app now: http://quickloan.top/loan.apk',
+    redFlags: ['APK link, not Play Store', 'Asks for contacts/gallery access', 'Not an RBI-registered lender'],
+    doThis: ['Borrow only from RBI-registered lenders', 'Report harassment on 1930', 'Do not pay under threat; keep screenshots'],
+  },
+  {
+    id: 'investment',
+    name: 'Investment',
+    emoji: '📈',
+    oneLine: 'Guaranteed returns, stock tips group, crypto doubling.',
+    how: 'WhatsApp/Telegram "VIP groups" show fake profits on a fake app. You can never withdraw.',
+    example: 'Guaranteed 40% monthly return! SEBI-approved tips. Invest ₹20,000 today.',
+    redFlags: ['Guaranteed high returns', 'Fake SEBI claims', 'Withdrawal needs more "tax"'],
+    doThis: ['Check the advisor on the SEBI website', 'Report on SEBI SCORES and cybercrime.gov.in'],
+  },
+  {
+    id: 'apk',
+    name: 'APK/Malware link',
+    emoji: '🦠',
+    oneLine: 'WhatsApp file like "PM Kisan.apk" or "Wedding card.apk".',
+    how: 'Installing the APK lets scammers read your SMS (including OTPs) and take over WhatsApp and bank apps.',
+    example: 'Please see our wedding card 👇 Wedding_Invitation.apk',
+    redFlags: ['File ends in .apk', 'Sent by an unknown or hacked contact', 'Asks for SMS/accessibility permission'],
+    doThis: ['Never install APKs from chats', 'If installed: turn on flight mode, uninstall, call your bank'],
+  },
+  {
+    id: 'sextortion',
+    name: 'Sextortion',
+    emoji: '🎥',
+    oneLine: 'Video call from a stranger is recorded and used for blackmail.',
+    how: 'They record an obscene video call, then threaten to send it to family, sometimes with a fake "police officer" or "YouTube" call.',
+    example: 'Pay ₹50,000 or this video goes to all your contacts.',
+    redFlags: ['Unknown video call late at night', 'Immediate threats after the call', 'Fake "cyber police" asking money to delete video'],
+    doThis: ['Do not pay, payment never stops it', 'Report on cybercrime.gov.in (women/child section allows anonymous complaints)', 'Tell someone you trust'],
+  },
+  {
+    id: 'customer-care',
+    name: 'Fake customer care',
+    emoji: '☎️',
+    oneLine: 'You searched "bank customer care" on Google and called a scammer.',
+    how: 'Scammers post fake numbers on search results and maps. They ask you to install a screen-share app or share OTP for a "refund".',
+    example: 'Sir, for your refund please install the AnyDesk app and tell me the 9-digit code.',
+    redFlags: ['Number found on Google/social media', 'Asks to install AnyDesk/TeamViewer', 'Asks for OTP or UPI PIN'],
+    doThis: ['Use the number on your card or official app only', 'See the Helplines tab'],
+  },
+]
